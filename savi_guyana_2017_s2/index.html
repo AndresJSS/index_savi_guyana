@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3a22bf4e6fd85d85179fb15fa75d2729 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 10px; left: 10px; width: 320px; max-width: calc(100% - 20px);
+                box-sizing: border-box; z-index: 9999; background-color: rgba(255, 255, 255, 0.90);
+                padding: 10px 12px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                font-family: Arial, sans-serif;">
+        <div style="font-weight: bold; text-align: left; margin-bottom: 4px; color: black; font-size: 13px;">
+            SAVI Index (Soil-Adjusted Vegetation)
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">-0.2</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">-0.0</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">0.2</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">0.4</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">0.6</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">0.8</span><span style="flex: 1; font-weight: bold; text-align: center; color: black; font-size: 10px;">1.0</span>
+        </div>
+        <div style="display: flex; margin-bottom: 10px;">
+            <div style="flex: 1; height: 14px; background-color: #7f3b08;"></div><div style="flex: 1; height: 14px; background-color: #b35806;"></div><div style="flex: 1; height: 14px; background-color: #e08214;"></div><div style="flex: 1; height: 14px; background-color: #fee0b6;"></div><div style="flex: 1; height: 14px; background-color: #a6dba0;"></div><div style="flex: 1; height: 14px; background-color: #1b7837;"></div><div style="flex: 1; height: 14px; background-color: #00441b;"></div>
+        </div>
+        <div style="font-size: 12px; color: black; font-weight: bold; text-align: center;">
+            Guyana | 2017 | 2do semester (Jul - Dec)
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_3a22bf4e6fd85d85179fb15fa75d2729" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3a22bf4e6fd85d85179fb15fa75d2729 = L.map(
+                "map_3a22bf4e6fd85d85179fb15fa75d2729",
+                {
+                    center: [4.792974156204575, -58.97213873293866],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3757eae9ae7e641359199e50ea3531db = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3757eae9ae7e641359199e50ea3531db.addTo(map_3a22bf4e6fd85d85179fb15fa75d2729);
+        
+    
+            var tile_layer_3847143b2266e6ffae75e882dacd16fe = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/iica-cimag/maps/a0b981969bfa606052c5ed1970a1b79a-dc5da148f7fd19e42e2252721d0d102f/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3847143b2266e6ffae75e882dacd16fe.addTo(map_3a22bf4e6fd85d85179fb15fa75d2729);
+        
+    
+            var tile_layer_96e27bf202dd40924177ea8f616d0456 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_96e27bf202dd40924177ea8f616d0456.addTo(map_3a22bf4e6fd85d85179fb15fa75d2729);
+        
+</script>
+</html>
